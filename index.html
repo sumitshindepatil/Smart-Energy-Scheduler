@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Smart Energy Scheduler</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-icon">&#9889;</div>
+    Smart Energy Scheduler
+  </div>
+  <div class="nav-actions">
+    <button class="btn outline-red" onclick="resetAll()">Reset</button>
+  </div>
+</nav>
+
+<div class="page">
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <h1>Greedy Scheduling for Minimum Electricity Cost</h1>
+      <p>Pick appliance slots, compare them with the greedy algorithm, and show the exact savings with a clear visual explanation.</p>
+    </div>
+
+  </section>
+
+  <div class="tariff-row">
+    <div class="tariff-badge peak"><div class="dot"></div>Peak &#8377;10/kWh . 09:00-12:00, 17:00-21:00</div>
+    <div class="tariff-badge shldr"><div class="dot"></div>Shoulder &#8377;7/kWh . 06:00-09:00, 12:00-17:00</div>
+    <div class="tariff-badge offpk"><div class="dot"></div>Off-Peak &#8377;4.5/kWh . 21:00-22:00</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Selected</div>
+      <div class="stat-value" id="mx-sel">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Your Total</div>
+      <div class="stat-value amber" id="mx-yours">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Greedy Optimal</div>
+      <div class="stat-value green" id="mx-best">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">You Could Save</div>
+      <div class="stat-value green" id="mx-save">--</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="step-badge">1</div>
+        <div class="card-title">Select Appliances</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="appliance-grid" id="agrid"></div>
+    </div>
+  </div>
+
+  <div class="card" id="step2" style="display:none">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="step-badge">2</div>
+        <div class="card-title">Pick a Time Slot for Each</div>
+      </div>
+    </div>
+    <div class="step-copy">
+      Choose any valid start time between 06:00 and 22:00. The green hint shows the cheapest slot found by the greedy scan.
+    </div>
+    <div style="padding:0 20px">
+      <div class="warn-banner" id="warn-banner"></div>
+    </div>
+    <div class="slot-picker-list" id="sp-list"></div>
+    <div class="card-footer">
+      <button class="btn primary" onclick="analyse()">Analyse My Choices</button>
+    </div>
+  </div>
+
+  <div class="card" id="step3" style="display:none">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="step-badge">3</div>
+        <div class="card-title">Greedy Analysis - Your Picks vs Optimal</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="result-list" id="rc-list"></div>
+
+      <div class="divider"></div>
+      <div class="section-title">Greedy Timeline Comparison (06:00-22:00)</div>
+      <p class="section-subtitle">Blue marks your slot, green marks the greedy best slot, and the background color shows the tariff zone.</p>
+      <div style="overflow-x:auto">
+        <div class="timeline-header" id="tl-hdr"></div>
+        <div id="tl-rows"></div>
+      </div>
+      <div class="timeline-legend">
+        <div class="tl-legend-item"><div class="tl-legend-swatch user"></div>Your slot</div>
+        <div class="tl-legend-item"><div class="tl-legend-swatch best"></div>Greedy best slot</div>
+        <div class="tl-legend-item"><div class="tl-legend-swatch" style="background:rgba(220,38,38,0.15)"></div>Peak</div>
+        <div class="tl-legend-item"><div class="tl-legend-swatch" style="background:rgba(217,119,6,0.15)"></div>Shoulder</div>
+        <div class="tl-legend-item"><div class="tl-legend-swatch" style="background:rgba(22,163,74,0.15)"></div>Off-Peak</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
